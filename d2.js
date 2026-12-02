@@ -1,5 +1,6 @@
 "use strict";
 const fs = require("fs");
+const _ = require("lodash")
  // const input = "roygbvroygbvroygbv".split("")
 const input = fs.readFileSync("./d2.txt", "utf-8").trim().split("");
 
@@ -23,12 +24,9 @@ pos = 0;
 totalSteps = 0;
 while (input.length) {
   for (let i = waypoints.length; i > 0; i--) {
-    const wantedInstruction = waypoints[(i + pos) % waypoints.length];
-    const index = input.indexOf(wantedInstruction);
-    if (index > -1) {
-      const step = input[index];
-      input.splice(index, 1)
-
+    const wantedStep = waypoints[(i + pos) % waypoints.length];
+    const [step] = _.pullAt(input, _.indexOf(input, wantedStep))
+    if (step) {
       const nextPos = waypoints.indexOf(step)
       if (nextPos > pos) {
         totalSteps += nextPos - pos;
