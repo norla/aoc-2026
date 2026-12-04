@@ -1,7 +1,7 @@
 "use strict";
+
 const fs = require("fs");
 const _ = require("lodash")
- // const input = "roygbvroygbvroygbv".split("")
 const input = fs.readFileSync("./d2.txt", "utf-8").trim().split("");
 
 const waypoints = "roygbv";
